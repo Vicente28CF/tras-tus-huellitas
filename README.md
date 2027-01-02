@@ -5,13 +5,17 @@ Plataforma web para ayudar a que las mascotas perdidas, encontradas o en adopci�
 ## Stack
 
 - **API:** Python 3.12, [FastAPI](https://fastapi.tiangolo.com/) y Pydantic.
+- **Frontend:** HTML, Tailwind CSS y JavaScript (por ahora una página estática servida por FastAPI).
 - **Base de datos:** PostgreSQL (se integrará en los siguientes sprints).
 - **Pruebas:** pytest (se integrarán en los siguientes sprints).
 - **Despliegue:** [Vercel](https://vercel.com/), runtime de Python.
 
 ## Estado
 
-En construcción (sprint 1: base del proyecto y flujo de trabajo). La API todavía no tiene rutas de negocio.
+En construcción (sprint 1: base del proyecto y flujo de trabajo).
+
+- `GET /` muestra la página principal con el nombre del proyecto.
+- La API todavía no tiene rutas de negocio ni base de datos.
 
 ## Desarrollo local
 
@@ -46,20 +50,24 @@ uvicorn main:app --reload
 
 Cada vez que abras una terminal nueva solo necesitas activar el entorno virtual otra vez.
 
-- API local: http://127.0.0.1:8000
+- Página principal: http://127.0.0.1:8000
 - Documentación interactiva (Swagger UI): http://127.0.0.1:8000/docs
+
+La página carga Tailwind mediante su Play CDN (solo para desarrollo), así que necesita conexión a internet para verse con estilos. Si cambias el HTML, basta con recargar el navegador; si cambias Python, `uvicorn --reload` reinicia la API automáticamente.
 
 ## Estructura
 
-- `main.py`: aplicación de FastAPI (instancia `app`).
+- `main.py`: aplicación de FastAPI. Por ahora sirve la página principal; aquí se agregan las rutas de la API.
+- `frontend/index.html`: página principal (HTML + Tailwind).
 - `requirements.txt`: dependencias de Python con versiones fijas.
 - `.python-version`: versión de Python configurada para Vercel (3.12).
+- `CONTRIBUTING.md`: guía de trabajo del equipo (ramas, commits, Pull Requests y comandos de Git).
 
 ## Flujo de trabajo
 
 `issue -> rama -> código -> Pull Request -> revisión -> merge -> despliegue`
 
-La rama `main` está protegida: todo cambio entra por Pull Request con al menos una aprobación.
+Hay dos ramas permanentes: `main` (versión estable; todo cambio entra por Pull Request con al menos una aprobación) y `develop` (integración del trabajo diario). Antes de empezar una tarea, lee [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licencia
 
