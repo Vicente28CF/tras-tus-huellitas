@@ -15,19 +15,36 @@ En construcción (sprint 1: base del proyecto y flujo de trabajo). La API todav�
 
 ## Desarrollo local
 
-Requisitos: Python 3.12 y Git.
+Requisitos: Python 3.11 o superior (Vercel usa 3.12, según `.python-version`) y Git. Todos los comandos se ejecutan desde la raíz del repositorio.
+
+### Linux / macOS
 
 ```bash
-python -m venv .venv
-
-# Activar el entorno virtual
-source .venv/Scripts/activate    # Git Bash en Windows
-.venv\Scripts\Activate.ps1       # PowerShell en Windows
-source .venv/bin/activate        # macOS / Linux
-
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements.txt
 uvicorn main:app --reload
 ```
+
+### Windows (Git Bash)
+
+```bash
+python -m venv .venv
+source .venv/Scripts/activate
+python -m pip install -r requirements.txt
+uvicorn main:app --reload
+```
+
+### Windows (PowerShell)
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+uvicorn main:app --reload
+```
+
+Cada vez que abras una terminal nueva solo necesitas activar el entorno virtual otra vez.
 
 - API local: http://127.0.0.1:8000
 - Documentación interactiva (Swagger UI): http://127.0.0.1:8000/docs
